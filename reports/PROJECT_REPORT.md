@@ -83,7 +83,7 @@ KNAPSACK(items, capacity W)
   trace back from dp[n][W] to recover chosen rows
 ```
 
-Time and memory are O(nW), where W is capacity in hundredths of a kilogram (pseudo-polynomial, not polynomial in the number of bits needed to encode W). The optimum is exact for integer priorities and the discretized weights. Large capacity values can make the table expensive; the interface limits visible table output to small instances.
+Time and memory are O(nW), where W is capacity in hundredths of a kilogram (pseudo-polynomial, not polynomial in the number of bits needed to encode W). The optimum is exact for integer priorities and the discretized weights. Large capacity values can make the table expensive; the interface limits the visible DP table to at most 15 parcels and 1 kg so the complete table remains readable.
 
 ### 4.3 Dijkstra shortest paths
 

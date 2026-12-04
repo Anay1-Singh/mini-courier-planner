@@ -26,7 +26,7 @@ Open the local URL printed by Streamlit. The initial parcel data and road networ
 
 ## CSV formats
 
-Parcels require `parcel_id,customer,weight,priority,deadline,destination`. Parcel IDs must be unique; weight and priority must be non-negative numbers. Weights are stored in kilograms and the knapsack discretizes to 0.01 kg. Road CSV uses `source,destination,distance`; the app's editor treats roads as undirected and requires strictly positive distances.
+Parcels require `parcel_id,customer,weight,priority,deadline,destination`. Parcel IDs must be unique; weight and priority must be non-negative numbers. Weights are stored in kilograms and the knapsack discretizes to 0.01 kg. Road CSV uses `source,destination,distance`; the app's editor treats roads as undirected and requires finite, strictly positive distances. Sample parcel counts are 10, 50, 100, and 1,000.
 
 ## Algorithms
 

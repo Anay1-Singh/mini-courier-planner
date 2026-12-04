@@ -19,6 +19,7 @@ class AlgorithmTests(unittest.TestCase):
         self.assertEqual(knapsack_01([{"weight":4,"priority":8}],2)["selected"],[])
         with self.assertRaises(ValueError): knapsack_01([], -1)
         with self.assertRaises(ValueError): knapsack_01([{"weight":-1,"priority":2}],3)
+        with self.assertRaises(ValueError): knapsack_01([{"weight":1,"priority":-2}],3)
     def test_dijkstra_paths_and_disconnected(self):
         graph={"A":{"B":2},"B":{"A":2},"C":{}}
         distances,previous=dijkstra(graph,"A")

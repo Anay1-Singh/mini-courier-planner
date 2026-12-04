@@ -1,6 +1,7 @@
 """Mini-Courier Planner: parcel packing and road route optimization demo."""
 from __future__ import annotations
 import time
+import math
 import pandas as pd
 import streamlit as st
 from algorithms.merge_sort import merge_sort
@@ -83,7 +84,8 @@ elif page=="Parcel Management":
     upload=st.file_uploader("Upload parcel CSV",type=["csv"])
     c1,c2=st.columns(2)
     with c1:
-        if st.button("Load sample dataset"): st.session_state.parcels=sample_parcels(20); st.rerun()
+        sample_size=st.selectbox("Sample size",[10,50,100,1000],index=0)
+        if st.button("Load sample dataset"): st.session_state.parcels=sample_parcels(sample_size); st.rerun()
     with c2: st.download_button("Download current CSV",pd.DataFrame(parcels).to_csv(index=False).encode(),"parcels.csv","text/csv")
     if upload:
         try: st.session_state.parcels=validate_parcels(pd.read_csv(upload)).to_dict("records"); st.success("Dataset loaded."); st.rerun()
@@ -109,7 +111,7 @@ elif page=="Packing Optimization":
     with tabs[0]: st.dataframe(pd.DataFrame(packing["selected"]),use_container_width=True,hide_index=True)
     with tabs[1]: st.dataframe(pd.DataFrame(packing["unselected"]),use_container_width=True,hide_index=True)
     with tabs[2]:
-        if packing["dp_table"] is None: st.info("DP table is shown for at most 15 parcels and 50 kg to keep the display readable.")
+        if packing["dp_table"] is None: st.info("DP table is shown for at most 15 parcels and 1 kg capacity (100 weight units) to keep the full table readable.")
         else: st.dataframe(pd.DataFrame(packing["dp_table"],columns=[f"{i/100:g}" for i in range(len(packing["dp_table"][0]))],index=["0"]+[p["parcel_id"] for p in parcels]),use_container_width=True)
 
 elif page=="Delivery Route Planner":
@@ -121,7 +123,7 @@ elif page=="Delivery Route Planner":
             g={"Warehouse":{}}
             for row in edited.to_dict("records"):
                 a,b=str(row["source"]).strip(),str(row["destination"]).strip(); w=float(row["distance"])
-                if not a or not b or w<=0: raise ValueError("Road endpoints are required and distance must be positive.")
+                if not a or not b or not math.isfinite(w) or w<=0: raise ValueError("Road endpoints are required and distance must be a finite positive number.")
                 g.setdefault(a,{})[b]=w; g.setdefault(b,{})[a]=w
             st.session_state.graph=g; st.success("Road network saved."); st.rerun()
         except Exception as exc: st.error(f"Invalid road network: {exc}")

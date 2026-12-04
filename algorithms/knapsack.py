@@ -3,10 +3,10 @@ from __future__ import annotations
 from typing import Any
 
 def knapsack_01(parcels: list[dict[str, Any]], capacity: int) -> dict[str, Any]:
-    """Maximize priority under an integer weight capacity. Weights are rounded up to grams."""
+    """Maximize priority under a capacity in kg, discretized to 0.01 kg."""
     if capacity < 0:
         raise ValueError("Capacity must be non-negative.")
-    scale = 1000
+    scale = 100
     cap = int(round(capacity * scale))
     weights = [int(round(float(p["weight"]) * scale)) for p in parcels]
     if any(w < 0 for w in weights):
@@ -33,4 +33,4 @@ def knapsack_01(parcels: list[dict[str, Any]], capacity: int) -> dict[str, Any]:
             "total_weight": used, "remaining_capacity": max(0.0, capacity-used),
             "total_priority": sum(int(round(float(p["priority"]))) for p in selected),
             "utilization": used / capacity * 100 if capacity else 0.0,
-            "dp_table": dp if len(parcels) <= 15 and cap <= 5000 else None}
+            "dp_table": dp if len(parcels) <= 15 and cap <= 100 else None}
