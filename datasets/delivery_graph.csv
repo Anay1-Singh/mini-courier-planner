@@ -1,0 +1,16 @@
+source,destination,distance
+Warehouse,North Hub,4
+Warehouse,East Market,6
+Warehouse,West Park,5
+North Hub,East Market,3
+North Hub,Central Mall,4
+East Market,Central Mall,2
+East Market,South Gate,5
+West Park,South Gate,4
+West Park,Lake View,3
+South Gate,Lake View,2
+South Gate,Tech Campus,6
+Central Mall,Tech Campus,3
+Central Mall,Old Town,5
+Lake View,Old Town,4
+Tech Campus,Old Town,2

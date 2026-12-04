@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.streamlit/secrets.toml
+runtime_measurements.csv
+screenshots/*.png
+!screenshots/README.md
+.DS_Store

@@ -1,0 +1,9 @@
+parcel_id,customer,weight,priority,deadline,destination
+P001,Aarav,2.5,9,2026-12-06,North Hub
+P002,Diya,4.0,7,2026-12-05,East Market
+P003,Kabir,1.5,8,2026-12-08,West Park
+P004,Meera,3.0,6,2026-12-07,South Gate
+P005,Ishaan,5.5,10,2026-12-09,Central Mall
+P006,Sana,2.0,5,2026-12-10,Lake View
+P007,Rehan,1.0,4,2026-12-11,Tech Campus
+P008,Anaya,6.0,8,2026-12-12,Old Town
