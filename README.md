@@ -53,7 +53,7 @@ screenshots/       Instructions for collecting real screenshots
 
 ## Performance and evidence
 
-Use **Performance Analysis → Measure runtimes** to create fresh local timing data and charts. The timing depends on machine, Python version, and load. Dijkstra uses the same fixed sample graph at each parcel size; its row is included for comparison but is not a graph-size scaling experiment. See the report for interpretation and limitations. No application screenshots are checked in; capture them from the actual running dashboard for submission.
+Use **Performance Analysis → Measure runtimes** to create fresh local timing data and charts. Knapsack measurements use a fixed 30 kg capacity. The timing depends on machine, Python version, and load. Dijkstra uses the same fixed sample graph at each parcel size; its row is included for comparison but is not a graph-size scaling experiment. See the report for interpretation and limitations. No application screenshots are checked in; capture them from the actual running dashboard for submission.
 
 ## Run correctness checks
 
@@ -67,5 +67,6 @@ The tests cover empty inputs, zero capacity, over-capacity parcels, duplicate so
 
 - [Project report](reports/PROJECT_REPORT.md)
 - [Viva preparation (35 Q&A)](reports/VIVA_QUESTIONS.md)
+- [Validation status](reports/VALIDATION_STATUS.md)
 
 Before submission, fill the student name, roll number, and semester placeholders in the report and capture genuine screenshots of your own run.

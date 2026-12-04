@@ -1,5 +1,11 @@
-parcel_id,customer,weight,priority,deadline,destination
-P001,Aarav,2.5,9,2026-12-06,North Hub
-P002,Diya,4.0,7,2026-12-05,East Market
-P003,Kabir,1.5,8,2026-12-08,West Park
-P004,Meera,3.0,6,2026-12-07,South Gate
+"parcel_id","customer","weight","priority","deadline","destination"
+"P0001","Customer 1","2.1","8","2026-12-08","North Hub"
+"P0002","Customer 2","3.8","5","2026-12-11","East Market"
+"P0003","Customer 3","5.5","2","2026-12-14","West Park"
+"P0004","Customer 4","0.5","9","2026-12-17","South Gate"
+"P0005","Customer 5","2.2","6","2026-12-06","Central Mall"
+"P0006","Customer 6","3.9","3","2026-12-09","Lake View"
+"P0007","Customer 7","5.6","10","2026-12-12","Tech Campus"
+"P0008","Customer 8","0.6","7","2026-12-15","Old Town"
+"P0009","Customer 9","2.3","4","2026-12-18","North Hub"
+"P0010","Customer 10","4","1","2026-12-07","East Market"

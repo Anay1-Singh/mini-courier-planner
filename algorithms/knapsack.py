@@ -1,5 +1,6 @@
 """0/1 knapsack solved with a manually built dynamic-programming table."""
 from __future__ import annotations
+from array import array
 from typing import Any
 
 def knapsack_01(parcels: list[dict[str, Any]], capacity: int) -> dict[str, Any]:
@@ -14,7 +15,8 @@ def knapsack_01(parcels: list[dict[str, Any]], capacity: int) -> dict[str, Any]:
     values = [int(round(float(p["priority"]))) for p in parcels]
     if any(v < 0 for v in values):
         raise ValueError("Priority scores must be non-negative.")
-    dp = [[0] * (cap + 1) for _ in range(len(parcels) + 1)]
+    # Packed unsigned integers keep the O(nW) table practical for the 1,000-row demo.
+    dp = [array("Q", [0]) * (cap + 1) for _ in range(len(parcels) + 1)]
     for i, (weight, value) in enumerate(zip(weights, values), 1):
         for c in range(cap + 1):
             dp[i][c] = dp[i-1][c]

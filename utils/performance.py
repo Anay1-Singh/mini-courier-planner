@@ -11,7 +11,7 @@ def measure_performance(sizes=(10, 50, 100, 500, 1000), repeats=3) -> list[dict]
     for n in sizes:
         parcels=sample_parcels(n)
         for name, fn in [("Merge Sort", lambda: merge_sort(parcels, key=lambda p:p["deadline"])),
-                         ("Knapsack DP", lambda: knapsack_01(parcels, 100)),
+                         ("Knapsack DP", lambda: knapsack_01(parcels, 30)),
                          ("Dijkstra", lambda: dijkstra(graph, "Warehouse"))]:
             samples=[]
             for _ in range(repeats):

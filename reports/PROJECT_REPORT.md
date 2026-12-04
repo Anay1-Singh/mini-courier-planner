@@ -121,11 +121,11 @@ The dashboard starts with deterministic example data. Parcel rows can be edited 
 
 ## 6. Testing
 
-Run `python -m unittest discover -s tests -v`. The test module checks empty sorting, stable duplicate keys, zero capacity, optimal selection, parcels heavier than capacity, negative inputs, a disconnected graph, shortest path reconstruction, negative-edge rejection, duplicate stops, and unreachable route destinations. These tests are included as executable checks; record the actual run output in the final submission evidence.
+Run `python -m unittest discover -s tests -v`. The test module checks empty sorting, stable duplicate keys, zero capacity, optimal selection, parcels heavier than capacity, negative inputs, a disconnected graph, shortest path reconstruction, negative-edge rejection, duplicate stops, and unreachable route destinations. In the preparation workspace, tests could not be run because no usable Python interpreter was installed; see `VALIDATION_STATUS.md`. Record the actual run output in the final submission evidence.
 
 ## 7. Performance analysis
 
-The dashboard measures Merge Sort, knapsack, and Dijkstra with `perf_counter()` over input sizes 10, 50, 100, 500, and 1,000, and plots the resulting table. Each value is the mean of three runs on the current machine. Runtime observations are machine-dependent. The current Dijkstra experiment intentionally holds the road graph fixed and therefore does not show scaling with V or E. Knapsack scales with both parcel count and capacity in hundredths of a kilogram; compare only runs using the same capacity. Capture a fresh runtime CSV/chart from the target machine before reporting numerical conclusions.
+The dashboard measures Merge Sort, knapsack, and Dijkstra with `perf_counter()` over input sizes 10, 50, 100, 500, and 1,000, and plots the resulting table. Each value is the mean of three runs on the current machine. Knapsack uses a fixed 30 kg capacity and a packed integer DP table; runtime observations are machine-dependent. The current Dijkstra experiment intentionally holds the road graph fixed and therefore does not show scaling with V or E. Capture a fresh runtime CSV/chart from the target machine before reporting numerical conclusions.
 
 **Potential optimizations:** use a heap for Dijkstra (O((V+E) log V)), rolling DP rows when the full table is not needed (O(W) memory), integer scaling chosen from input precision, stronger routing heuristics or local search, and profiling on representative road graphs.
 
